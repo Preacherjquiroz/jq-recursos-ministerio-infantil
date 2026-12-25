@@ -133,6 +133,69 @@ h1{margin:0;font-size:clamp(1.18rem,2.05vw,1.78rem);font-weight:800;color:var(--
 @media(max-width:560px){.panel{--rf-h:104px;padding:10px}.rf-grid{gap:8px}.rf-badge{width:28px;height:28px;font-size:.9rem}.fld-grid{grid-template-columns:1fr}}
 @media(pointer:coarse){.spot{min-width:44px;min-height:44px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rf-card.is-open .rf-door{opacity:1}}
+/* Módulo imprimible aislado: los estilos del juego permanecen iguales */ #md-print-btn{min-width:44px;padding:7px 10px}
+#md-print[hidden]{display:none!important}
+body.md-print-view{overflow:hidden}
+#md-print{position:fixed;inset:0;z-index:20000;overflow:auto;background:#e9e5dc;color:#212729;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.3}
+.md-print-tools{position:sticky;top:0;z-index:2;background:#fffdf8;border-bottom:2px solid #175c61;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;box-shadow:0 3px 12px #21353a18}
+.md-pt-actions{display:flex;gap:8px;flex-wrap:wrap}
+.md-print-note{font-size:.84rem;color:#525d61}
+.md-print-pages{display:flex;align-items:center;flex-direction:column;gap:14px;padding:16px;min-width:max-content}
+.md-page{width:279.4mm;height:214.5mm;box-sizing:border-box;background:#fff;padding:10mm;display:flex;flex-direction:column;gap:3mm;position:relative;color:#212729;box-shadow:0 5px 18px #0003;overflow:hidden}
+.md-page h2,.md-page h3,.md-page p{margin:0}
+.md-phead{display:flex;justify-content:space-between;align-items:flex-start;gap:4mm;border-bottom:.4mm solid #175c61;padding-bottom:2mm;flex:none}
+.md-phead h2{font-size:20pt;color:#175c61;line-height:1.12;overflow-wrap:anywhere}
+.md-phead h2 span{font-weight:600;color:#a77535}
+.md-pref{max-width:65mm;flex:none;text-align:right;font-size:10.5pt;font-weight:700;border:1px solid #c85a38;color:#9c4023;border-radius:2mm;background:#fbeae4;padding:1.5mm 3mm;overflow-wrap:anywhere}
+.md-pintro{font-size:10.5pt;color:#425256;line-height:1.25;flex:none}
+.md-pfoot{margin-top:auto;flex:none;border-top:.25mm solid #e1e5e5;padding-top:1.4mm;display:flex;justify-content:space-between;font-size:8.5pt;color:#58676b}
+.md-board{display:grid;grid-template-columns:minmax(0,1fr) var(--qw);gap:5mm;align-items:center;flex:1;min-height:0}
+.md-image-area{min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2mm}
+.md-image-frame{position:relative;flex:none;overflow:visible;border:.4mm solid #175c61;border-radius:2mm;background:#fff;max-width:100%}
+.md-image-frame img{display:block;width:100%;height:100%;object-fit:contain;border-radius:1.5mm}
+.md-print-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.md-pmark{position:absolute;transform:translate(-50%,-50%);width:7mm;height:7mm;display:grid;place-items:center;font-weight:900;border-radius:50%;background:#c85a38;border:.6mm solid #fff;color:white;font-size:12pt;box-shadow:0 0 0 .4mm #9c4023}
+.md-question-column{display:flex;flex-direction:column;gap:1mm;justify-content:center}
+.md-question-slot{width:var(--qw);display:flex;flex-direction:column;flex:none}
+.md-glue-guide{height:4.6mm;border:.3mm dashed #b1b8b4;border-bottom:none;display:grid;place-items:center;color:#657675;font-size:7.5pt;line-height:1;background:#f7f8f4}
+.md-question{height:var(--qh);border:.35mm solid #175c61;border-radius:0 0 1.5mm 1.5mm;padding:1.4mm 2mm;display:flex;flex-direction:column;justify-content:flex-start;gap:.7mm;overflow:hidden;background:#fff}
+.md-qmeta{font-size:10.5pt;font-weight:800;line-height:1.14;color:#175c61;display:flex;align-items:baseline;gap:1.3mm;flex-wrap:wrap;overflow-wrap:anywhere}
+.md-qmeta strong{background:#175c61;color:white;padding:.4mm 1.3mm;border-radius:1.25mm}
+.md-qref{font-size:9pt;color:#9c4023;font-weight:700;line-height:1.08;overflow-wrap:anywhere}
+.md-qtext{font-size:12pt;font-weight:650;line-height:1.14;overflow-wrap:anywhere}
+.md-board.md-wide{grid-template-columns:minmax(0,1fr) calc(var(--qw)*2 + 3mm)}
+.md-wide .md-question-column{display:grid;grid-template-columns:repeat(2,var(--qw));gap:3mm;align-content:center}
+.md-flaps{display:grid;grid-template-columns:repeat(2,var(--qw));grid-template-rows:repeat(2,calc(var(--qh) + 4.6mm));align-content:center;justify-content:center;gap:12mm 16mm;flex:1;min-height:0}
+.md-cutflap{width:var(--qw);height:calc(var(--qh) + 4.6mm);box-sizing:border-box;outline:.32mm solid #5c6c6c;outline-offset:-.32mm;display:flex;flex-direction:column;overflow:hidden}
+.md-cut-tab{height:4.6mm;flex:none;background:#f5e9cc;color:#68511d;font-size:8pt;font-weight:700;display:grid;place-items:center;border-bottom:.35mm dashed #5c6c6c}
+.md-cut-body{height:var(--qh);flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1mm;background:#f6e9d2;color:#175c61;padding:2mm;text-align:center}
+.md-cut-num{font-size:18pt;font-weight:900;color:#175c61;line-height:1}
+.md-cut-title{font-size:11pt;font-weight:800;line-height:1.08;overflow-wrap:anywhere}
+.md-cut-lift{font-size:10.5pt;color:#9c4023;font-weight:700}
+.md-mount{font-size:10.5pt;line-height:1.3;background:#fcf3df;padding:2mm 3mm;border:.25mm solid #d8b765;border-radius:2mm}
+.md-guide{flex:1;display:grid;grid-template-columns:1.15fr 1fr;align-items:start;gap:4mm;min-height:0}
+.md-guide-col{display:flex;flex-direction:column;gap:2.3mm;min-width:0}
+.md-gbox{padding:2.5mm 3mm;border:.3mm solid #d2dedd;border-radius:2mm;background:#fffdf8;font-size:10.5pt;line-height:1.25;overflow-wrap:anywhere}
+.md-gbox h3{font-size:11.5pt;color:#175c61;margin:0 0 1.2mm}
+.md-gbox p+p{margin-top:1.2mm}
+.md-gbox.md-accent{border-left:1mm solid #175c61;background:#f4f9f8}
+.md-gbox.md-gold{border-left:1mm solid #a77535;background:#fcf3df}
+.md-answer-list{display:flex;flex-direction:column;gap:1.4mm}
+.md-answer{padding:1.6mm 2mm;border:.25mm solid #d2dedd;border-radius:1.4mm;background:white;font-size:10.5pt;line-height:1.23;overflow-wrap:anywhere}
+.md-answer strong{display:block;color:#175c61;font-size:10.7pt;margin-bottom:.7mm}
+.md-answer span{display:block;color:#9c4023;font-size:9pt;margin-bottom:.6mm}
+.md-step{display:grid;grid-template-columns:16mm 1fr;align-items:start;gap:1.6mm;margin:.8mm 0;font-size:10.5pt}
+.md-step b{background:#175c61;color:#fff;border-radius:1mm;text-align:center;padding:.4mm .8mm;font-weight:700}
+@page{size:letter landscape;margin:0}
+@media print{
+ body.md-print-view,html:has(body.md-print-view){margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;min-height:0!important}
+ body.md-print-view>.app{display:none!important}
+ body.md-print-view #md-print{position:static!important;display:block!important;overflow:visible!important;background:#fff!important;width:auto!important;height:auto!important}
+ .md-print-tools{display:none!important}
+ .md-print-pages{display:block!important;margin:0!important;padding:0!important;min-width:0!important}
+ .md-page{margin:0!important;box-shadow:none!important;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .md-page:last-child{break-after:auto;page-break-after:auto}
+}
 </style>
 </head>
 <body>
@@ -149,7 +212,7 @@ h1{margin:0;font-size:clamp(1.18rem,2.05vw,1.78rem);font-weight:800;color:var(--
       <div id="prog" class="progress"><span id="prog-txt">0/4 pistas · 0/4 respuestas</span></div>
       <button id="ed-btn" type="button" class="btn btn-sec" aria-expanded="false">Editar lección</button>
       <button id="fs-btn" type="button" class="btn btn-sec" aria-pressed="false">Pantalla completa</button>
-      <button id="rst-btn" type="button" class="btn btn-sec">Reiniciar</button>
+      <button id="rst-btn" type="button" class="btn btn-sec">Reiniciar</button><button id="md-print-btn" type="button" class="btn btn-sec" aria-label="Imprimible / PDF" title="Vista imprimible y guardar PDF">PDF</button>
     </div>
   </header>
 
@@ -265,6 +328,13 @@ h1{margin:0;font-size:clamp(1.18rem,2.05vw,1.78rem);font-weight:800;color:var(--
   <div id="live" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 </div>
 
+<section id="md-print" hidden aria-label="Vista imprimible de Mira y descubre" role="dialog" aria-modal="true">
+  <div class="md-print-tools">
+    <div><strong style="color:#175c61">Mira y descubre · Vista imprimible</strong><div id="md-status" class="md-print-note" role="status">Carta horizontal · Escala 100 %</div></div>
+    <div class="md-pt-actions"><button id="md-back" type="button" class="btn btn-sec">Volver a la lección</button><button id="md-print-now" type="button" class="btn btn-pri" disabled>Imprimir / Guardar PDF</button></div>
+  </div>
+  <div id="md-pages" class="md-print-pages"></div>
+</section>
 <script>
 (function(){
 "use strict";
@@ -787,6 +857,66 @@ rstBtn.addEventListener("click",function(){
 fsBtn.addEventListener("click",toggleFs);
 ["fullscreenchange","webkitfullscreenchange"].forEach(function(ev){document.addEventListener(ev,function(){if(!fsEl())st.cssFs=false;syncFs();});});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&st.cssFs&&!fsEl()){e.preventDefault();st.cssFs=false;syncFs();fsBtn.focus();}});
+
+/* Vista imprimible derivada de la lección aplicada; no modifica el juego. */
+var mdView=$("md-print"),mdPages=$("md-pages"),mdStatus=$("md-status"),mdPrintNow=$("md-print-now"),mdButton=$("md-print-btn"),mdApp=document.querySelector(".app"),mdToken=0,mdLastFocus=null;
+function mdNode(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function mdHead(L,label){var h=mdNode("div","md-phead"),t=mdNode("h2","",label+" ");t.appendChild(mdNode("span","","| "+L.title));h.append(t,mdNode("div","md-pref",L.passage));return h;}
+function mdFoot(pg,n,total,label){var f=mdNode("div","md-pfoot");f.append(mdNode("span","","JQ Ministerio Digital"),mdNode("span","","Hoja "+n+" de "+total+" · "+label));pg.appendChild(f);}
+function mdPage(L,label,info){var p=mdNode("section","md-page");p.appendChild(mdHead(L,label));if(info)p.appendChild(mdNode("p","md-pintro",info));return p;}
+function mdQuestion(c){var slot=mdNode("div","md-question-slot"),q=mdNode("div","md-question"),meta=mdNode("div","md-qmeta");meta.append(mdNode("strong","",String(c.id)),mdNode("span","",c.t));q.append(meta,mdNode("div","md-qref",c.r),mdNode("p","md-qtext",c.q));slot.append(mdNode("div","md-glue-guide","Pega aquí la pestaña "+c.id),q);return slot;}
+function mdImage(L,ar,maxW,maxH){
+  var box=mdNode("div","md-image-area"),f=mdNode("div","md-image-frame");var w=Math.min(maxW,maxH*ar);f.style.width=w+"mm";f.style.height=w/ar+"mm";
+  var im=mdNode("img");im.src=L.image;im.alt=L.imageAlt||L.title;f.appendChild(im);
+  var ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("class","md-print-svg");svg.setAttribute("viewBox","0 0 100 100");svg.setAttribute("preserveAspectRatio","none");svg.setAttribute("aria-hidden","true");
+  L.clues.forEach(function(c){if(isNum(c.tx)&&isNum(c.ty)){var halo=document.createElementNS(ns,"line"),line=document.createElementNS(ns,"line");[halo,line].forEach(function(x){x.setAttribute("x1",c.x);x.setAttribute("y1",c.y);x.setAttribute("x2",c.tx);x.setAttribute("y2",c.ty);x.setAttribute("vector-effect","non-scaling-stroke");x.setAttribute("stroke-linecap","round");});halo.setAttribute("stroke","#fff");halo.setAttribute("stroke-width","5");line.setAttribute("stroke","#175c61");line.setAttribute("stroke-width","2.5");svg.append(halo,line);var pt=document.createElementNS(ns,"ellipse");pt.setAttribute("cx",c.tx);pt.setAttribute("cy",c.ty);pt.setAttribute("rx","1.1");pt.setAttribute("ry",String(1.1*ar));pt.setAttribute("fill","#175c61");pt.setAttribute("stroke","#fff");pt.setAttribute("stroke-width","1.5");pt.setAttribute("vector-effect","non-scaling-stroke");svg.appendChild(pt);}});
+  f.appendChild(svg);L.clues.forEach(function(c){var n=mdNode("span","md-pmark",String(c.id));n.style.left=c.x+"%";n.style.top=c.y+"%";f.appendChild(n);});box.append(f,mdNode("p","md-pintro","Observa la lámina y localiza las cuatro pistas."));return box;
+}
+function mdBox(cls,title,lines){var b=mdNode("div","md-gbox "+cls);b.appendChild(mdNode("h3","",title));lines.forEach(function(a){var p=mdNode("p");if(a[0])p.appendChild(mdNode("strong","",a[0]));p.appendChild(document.createTextNode(a[1]));b.appendChild(p);});return b;}
+function mdAnswers(L,withTitle){var b=mdNode("div","md-gbox md-accent");if(withTitle)b.appendChild(mdNode("h3","","Respuestas para la maestra"));var list=mdNode("div","md-answer-list");L.clues.forEach(function(c){var a=mdNode("div","md-answer");a.append(mdNode("strong","",c.id+". "+c.t),mdNode("span","",c.r),mdNode("p","",c.a));list.appendChild(a);});b.appendChild(list);return b;}
+function mdGuideSupport(L){var right=mdNode("div","md-guide-col");right.appendChild(mdBox("md-accent","Objetivo y preparación",[["Objetivo: ","Comprender "+L.title+" mediante la observación, las cuatro preguntas y su comprobación en "+L.passage+"."],["Montaje: ","Imprime las dos hojas del alumno al 100 %, carta horizontal, una cara. Recorta las solapas; dobla y pega solo la pestaña superior del número correspondiente."]]));
+  var seq=mdNode("div","md-gbox");seq.appendChild(mdNode("h3","","Secuencia sugerida (11 minutos)"));
+  [["3 min","Lee el pasaje en la Biblia y localiza las pistas con el grupo."],["5 min","Por turnos o parejas, levanten las solapas, respondan oralmente y comprueben las respuestas en la Biblia."],["3 min","Dialoguen sobre la enseñanza y propongan una acción concreta."]].forEach(function(s){var r=mdNode("div","md-step");r.append(mdNode("b","",s[0]),mdNode("span","",s[1]));seq.appendChild(r);});right.append(seq,mdBox("md-gold","Aplicación y conclusión",[["Aplicación: ",L.application],["Conclusión: ",L.conclusion]]),mdBox("","Nota pedagógica",[["","Distingue lo que afirma el pasaje de los recursos visuales de la ilustración. Escucha y acompaña las respuestas de los niños sin calificarlos públicamente."]]));return right;}
+function mdBuild(L,ar,qw,qh,wide,splitGuide){
+  mdPages.textContent="";mdPages.style.setProperty("--qw",qw+"mm");mdPages.style.setProperty("--qh",qh+"mm");
+  var a=mdPage(L,L.kicker||"Mira y descubre","Señala cada número, levanta la solapa correspondiente y responde oralmente. Comprueba en la Biblia.");
+  var board=mdNode("div","md-board"+(wide?" md-wide":"")),qs=mdNode("div","md-question-column");
+  L.clues.forEach(function(c){qs.appendChild(mdQuestion(c));});
+  var available=259.4-qw*(wide?2:1)-(wide?3:0)-5;
+  board.append(mdImage(L,ar,available-1,142),qs);a.appendChild(board);
+  var b=mdPage(L,"Solapas recortables","Recorta por el borde continuo, dobla por la línea punteada y pega únicamente la pestaña superior.");
+  var fl=mdNode("div","md-flaps");L.clues.forEach(function(c){var item=mdNode("div","md-cutflap");var tab=mdNode("div","md-cut-tab","PEGA ESTA PESTAÑA");var bd=mdNode("div","md-cut-body");bd.append(mdNode("div","md-cut-num","PISTA "+c.id),mdNode("div","md-cut-title",c.t),mdNode("div","md-cut-lift","▲ Levanta para descubrir"));item.append(tab,bd);fl.appendChild(item);});b.append(fl,mdNode("p","md-mount","Montaje: imprime al 100 %, carta horizontal, una cara. Coloca cada solapa sobre el recuadro del mismo número de la hoja 1. Pega únicamente la pestaña; el cuerpo queda libre para levantarlo."));
+  var g=mdPage(L,"Guía docente","Uso exclusivo de la maestra o maestro.");var cols=mdNode("div","md-guide"),left=mdNode("div","md-guide-col");left.appendChild(mdAnswers(L,true));cols.append(left,mdGuideSupport(L));g.appendChild(cols);
+  var pages=[a,b,g],labels=["Lámina y preguntas","Solapas","Guía docente"];
+  if(splitGuide){
+    cols.remove();var g2=mdPage(L,"Guía docente (continuación)","Orientaciones para desarrollar la actividad.");
+    var leftOnly=mdNode("div","md-guide-col");leftOnly.style.flex="1";leftOnly.appendChild(mdAnswers(L,true));g.appendChild(leftOnly);
+    var split=mdNode("div","md-guide");split.style.gridTemplateColumns="1fr";split.appendChild(mdGuideSupport(L));g2.appendChild(split);
+    pages.push(g2);labels.push("Orientaciones docentes");
+  }
+  pages.forEach(function(p,i){mdFoot(p,i+1,pages.length,labels[i]);mdPages.appendChild(p);});return pages;
+}
+function mdOver(sel){return Array.from(mdPages.querySelectorAll(sel)).some(function(e){return e.scrollHeight>e.clientHeight+1||e.scrollWidth>e.clientWidth+1;});}
+function mdGuideOver(){var p=mdPages.querySelectorAll(".md-page")[2],f=p.querySelector(".md-pfoot");return Array.from(p.querySelectorAll(".md-gbox")).some(function(e){return e.getBoundingClientRect().bottom>f.getBoundingClientRect().top-2;});}
+async function mdOpen(){
+ if(st.editing){showMsg("Aplica la lección antes de abrir el imprimible.",true);return;}
+ var e=validateLesson(lesson);if(e){say(e);return;}
+ var token=++mdToken,L=cloneLesson(lesson);mdLastFocus=document.activeElement;mdStatus.textContent="Preparando la lámina…";mdPrintNow.disabled=true;mdPages.textContent="";mdView.hidden=false;document.body.classList.add("md-print-view");mdApp.inert=true;$("md-back").focus();
+ try{
+   var source=new Image();source.src=L.image;await source.decode();if(token!==mdToken)return;var ar=source.naturalWidth/source.naturalHeight;if(!isFinite(ar)||ar<=0)throw Error("Imagen inválida.");
+   mdBuild(L,ar,72.7,29.3,false,false);
+   if(mdOver(".md-question")||mdOver(".md-cut-body")||mdOver(".md-page"))mdBuild(L,ar,92,34.5,false,false);
+   if(mdOver(".md-question")||mdOver(".md-cut-body")||mdOver(".md-page"))mdBuild(L,ar,75,57,true,false);
+   if(mdGuideOver())mdBuild(L,ar,parseFloat(mdPages.style.getPropertyValue("--qw")),parseFloat(mdPages.style.getPropertyValue("--qh")),Boolean(mdPages.querySelector(".md-wide")),true);
+   await Promise.all(Array.from(mdPages.querySelectorAll("img")).map(function(i){return i.decode();}));if(token!==mdToken)return;
+   if(mdOver(".md-question")||mdOver(".md-cut-body")||mdOver(".md-page")||mdGuideOver()){mdStatus.textContent="La maquetación no cabe con los textos actuales. Regresa al editor y abrevia títulos o preguntas, sin cambiar su sentido.";return;}
+   mdStatus.textContent=mdPages.querySelectorAll(".md-page").length+" hojas · Carta horizontal · Escala 100 % · Sin encabezados ni pies del navegador.";
+   mdPrintNow.disabled=false;
+ }catch(err){if(token===mdToken)mdStatus.textContent="No fue posible preparar el imprimible: "+err.message;}
+}
+function mdClose(){mdToken++;mdView.hidden=true;document.body.classList.remove("md-print-view");mdApp.inert=false;mdPages.textContent="";if(mdLastFocus)mdLastFocus.focus();}
+mdButton.addEventListener("click",mdOpen);$("md-back").addEventListener("click",mdClose);mdPrintNow.addEventListener("click",function(){if(!mdPrintNow.disabled)window.print();});
+document.addEventListener("keydown",function(ev){if(!mdView.hidden&&ev.key==="Escape"){ev.preventDefault();ev.stopImmediatePropagation();mdClose();}},true);
 
 applyLessonToDOM();resetPresentation();syncFs();
 })();
